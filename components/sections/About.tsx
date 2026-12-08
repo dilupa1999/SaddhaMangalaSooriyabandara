@@ -8,7 +8,9 @@ import { SectionReveal } from "@/components/animations/SectionReveal";
 import { NOIR_BLUR_DATA_URL } from "@/lib/blur";
 
 /**
- * Editorial biography section pairing Kandy roots imagery with four refined narrative paragraphs.
+ * Editorial biography section pairing the uncropped portrait on the left
+ * with the four narrative paragraphs on the right, followed by a clean
+ * key-facts & short-bio strip.
  */
 export function About() {
   const { lang } = useLanguage();
@@ -25,58 +27,20 @@ export function About() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Left column: Kandy Hills atmosphere + Biography key facts */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left column: Uncropped portrait */}
           <SectionReveal className="lg:col-span-5" delay={0.05}>
-            <div className="clinical-card overflow-hidden">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06]">
-                <Image
-                  src="/images/kandy-hills-night.webp"
-                  alt="Misty Kandy hills and lake at night in cool moonlight"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  placeholder="blur"
-                  blurDataURL={NOIR_BLUR_DATA_URL}
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050B14] via-[#050B14]/30 to-transparent" />
-                <div className="absolute bottom-4 left-5 right-5">
-                  <span className="font-[family-name:var(--font-montserrat)] text-[9px] tracking-[0.34em] text-[#5CB3FF] uppercase">
-                    WATAPULUWA · KANDY, SRI LANKA
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-4 p-6">
-                <p className="text-xs font-light leading-relaxed text-[#8FA3B8]">
-                  {PROFILE.shortBio}
-                </p>
-
-                <div className="space-y-2.5 border-t border-white/[0.06] pt-4 text-xs text-[#8FA3B8]">
-                  <div className="flex items-start gap-2.5">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                    <span>
-                      <strong className="font-medium text-white">Born:</strong>{" "}
-                      {PROFILE.born}
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                    <span>
-                      <strong className="font-medium text-white">Education:</strong>{" "}
-                      {PROFILE.education} · University of Colombo · University of Sri
-                      Jayewardenepura
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                    <span>
-                      <strong className="font-medium text-white">Years active:</strong>{" "}
-                      {PROFILE.yearsActive}
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <div className="clinical-card overflow-hidden bg-[#050B14]">
+              <Image
+                src="/images/about-portrait.webp"
+                alt="Saddha Mangala Sooriyabandara holding an award in studio lighting"
+                width={896}
+                height={1344}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                placeholder="blur"
+                blurDataURL={NOIR_BLUR_DATA_URL}
+                className="h-auto w-full object-contain"
+              />
             </div>
           </SectionReveal>
 
@@ -99,6 +63,40 @@ export function About() {
             </div>
           </SectionReveal>
         </div>
+
+        {/* Relocated Short Bio + Born / Education / Years Active strip */}
+        <SectionReveal delay={0.2}>
+          <div className="clinical-card mt-12 grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <p className="text-sm font-light leading-relaxed text-[#8FA3B8] lg:col-span-6">
+              {PROFILE.shortBio}
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 border-t border-white/[0.06] pt-4 text-xs text-[#8FA3B8] sm:grid-cols-3 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <span>
+                  <strong className="block font-medium text-white">Born</strong>
+                  {PROFILE.born}
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <span>
+                  <strong className="block font-medium text-white">Education</strong>
+                  {PROFILE.education} · University of Colombo · University of Sri
+                  Jayewardenepura
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <span>
+                  <strong className="block font-medium text-white">Years active</strong>
+                  {PROFILE.yearsActive}
+                </span>
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
       </div>
     </section>
   );
