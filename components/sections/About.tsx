@@ -30,7 +30,7 @@ export function About() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left column: Uncropped portrait */}
           <SectionReveal className="lg:col-span-5" delay={0.05}>
-            <div className="clinical-card overflow-hidden bg-[#050B14]">
+            <div className="overflow-hidden">
               <Image
                 src="/images/about-portrait.webp"
                 alt="Saddha Mangala Sooriyabandara holding an award in studio lighting"
@@ -71,28 +71,42 @@ export function About() {
               {PROFILE.shortBio}
             </p>
 
-            <div className="grid grid-cols-1 gap-3 border-t border-white/[0.06] pt-4 text-xs text-[#8FA3B8] sm:grid-cols-3 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                <span>
-                  <strong className="block font-medium text-white">Born</strong>
-                  {PROFILE.born}
-                </span>
+            <div className="space-y-4 border-t border-white/[0.06] pt-5 text-xs text-[#8FA3B8] lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
+              <div className="flex items-start gap-3 border-b border-white/[0.06] pb-3.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <div>
+                  <span className="block font-[family-name:var(--font-montserrat)] text-[10px] font-medium tracking-[0.26em] text-[#5CB3FF] uppercase">
+                    Born
+                  </span>
+                  <p className="mt-1 text-sm font-light text-white/90">
+                    {PROFILE.born}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                <span>
-                  <strong className="block font-medium text-white">Education</strong>
-                  {PROFILE.education} · University of Colombo · University of Sri
-                  Jayewardenepura
-                </span>
+
+              <div className="flex items-start gap-3 border-b border-white/[0.06] pb-3.5">
+                <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <div>
+                  <span className="block font-[family-name:var(--font-montserrat)] text-[10px] font-medium tracking-[0.26em] text-[#5CB3FF] uppercase">
+                    Education
+                  </span>
+                  <p className="mt-1 text-sm font-light text-white/90">
+                    {PROFILE.education} · University of Colombo · University of Sri
+                    Jayewardenepura
+                  </p>
+                </div>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
-                <span>
-                  <strong className="block font-medium text-white">Years active</strong>
-                  {PROFILE.yearsActive}
-                </span>
+
+              <div className="flex items-start gap-3">
+                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#2E9BFF]" aria-hidden="true" />
+                <div>
+                  <span className="block font-[family-name:var(--font-montserrat)] text-[10px] font-medium tracking-[0.26em] text-[#5CB3FF] uppercase">
+                    Years active
+                  </span>
+                  <p className="mt-1 text-sm font-light text-white/90">
+                    {PROFILE.yearsActive}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
