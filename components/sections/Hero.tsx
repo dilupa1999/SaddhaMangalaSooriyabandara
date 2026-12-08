@@ -147,7 +147,7 @@ export function Hero({ onWatchShowreel }: HeroProps) {
     else el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const line1Rest = PROFILE.firstParts.slice(1).split("");
+  const line1Chars = PROFILE.firstParts.split("");
   const line2Chars = PROFILE.lastPart.split("");
 
   return (
@@ -259,37 +259,24 @@ export function Hero({ onWatchShowreel }: HeroProps) {
             </p>
           </motion.div>
 
-          {/* Giant Name Lockup with boxed S */}
+          {/* Giant Name Lockup */}
           <h1 className="mt-6 space-y-2">
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <motion.span
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.55, delay: 0.65 }}
-                className="inline-flex h-12 w-12 items-center justify-center border-[2.5px] border-white/95 shadow-[0_0_24px_rgba(46,155,255,0.2)] sm:h-16 sm:w-16"
-              >
-                <span className="font-[family-name:var(--font-montserrat)] text-2xl font-medium text-white sm:text-4xl">
-                  S
-                </span>
-              </motion.span>
-
-              <span className="flex flex-wrap overflow-hidden font-[family-name:var(--font-montserrat)] text-2xl leading-none font-light tracking-[0.24em] text-white uppercase sm:text-4xl lg:text-5xl">
-                {line1Rest.map((char, idx) => (
-                  <motion.span
-                    key={`l1-${idx}`}
-                    initial={reducedMotion ? { y: 0, opacity: 1 } : { y: "110%", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{
-                      duration: 0.55,
-                      delay: 0.72 + idx * 0.025,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="inline-block"
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
-                ))}
-              </span>
+            <span className="flex flex-wrap overflow-hidden font-[family-name:var(--font-montserrat)] text-2xl leading-none font-light tracking-[0.24em] text-white uppercase sm:text-4xl lg:text-5xl">
+              {line1Chars.map((char, idx) => (
+                <motion.span
+                  key={`l1-${idx}`}
+                  initial={reducedMotion ? { y: 0, opacity: 1 } : { y: "110%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.72 + idx * 0.025,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block"
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
             </span>
 
             <span className="flex flex-wrap overflow-hidden pt-1 font-[family-name:var(--font-montserrat)] text-xl leading-none font-medium tracking-[0.26em] text-white/90 uppercase sm:text-3xl lg:text-[34px]">

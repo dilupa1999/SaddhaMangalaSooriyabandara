@@ -18,6 +18,7 @@ export function WorksGrid() {
   const t = TRANSLATIONS[lang];
   const [roleFilter, setRoleFilter] = useState<RoleFilter>("All");
   const [decadeFilter, setDecadeFilter] = useState<DecadeFilter>("All");
+  const [visibleCount, setVisibleCount] = useState(6);
 
   const filteredWorks = useMemo(() => {
     return TELEDRAMAS.filter((item) => {
@@ -28,6 +29,9 @@ export function WorksGrid() {
       return roleMatch && decadeMatch;
     });
   }, [roleFilter, decadeFilter]);
+
+  const visibleWorks = filteredWorks.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredWorks.length;
 
   return (
     <section
@@ -67,8 +71,14 @@ export function WorksGrid() {
         <FilterBar
           roleFilter={roleFilter}
           decadeFilter={decadeFilter}
-          onRoleChange={setRoleFilter}
-          onDecadeChange={setDecadeFilter}
+          onRoleChange={(r) => {
+            setRoleFilter(r);
+            setVisibleCount(6);
+          }}
+          onDecadeChange={(d) => {
+            setDecadeFilter(d);
+            setVisibleCount(6);
+          }}
           totalCount={filteredWorks.length}
         />
 
@@ -77,11 +87,23 @@ export function WorksGrid() {
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filteredWorks.map((work) => (
+            {visibleWorks.map((work) => (
               <WorkCard key={work.id} work={work} />
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {hasMore && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 6)}
+              className="rounded-lg border border-[#2E9BFF]/50 bg-[#08111D]/80 px-7 py-3 font-[family-name:var(--font-montserrat)] text-[10px] font-medium tracking-[0.28em] text-[#5CB3FF] uppercase transition-all hover:border-[#2E9BFF] hover:bg-[#2E9BFF]/15 hover:text-white hover:shadow-[0_0_24px_rgba(46,155,255,0.28)] focus-visible:outline-2 focus-visible:outline-[#2E9BFF]"
+            >
+              SEE MORE ({filteredWorks.length - visibleCount} REMAINING)
+            </button>
+          </div>
+        )}
 
         {filteredWorks.length === 0 && (
           <div className="clinical-card mt-6 p-10 text-center">

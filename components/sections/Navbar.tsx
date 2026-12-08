@@ -60,19 +60,7 @@ export function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-14">
-          {/* Left: Square-outlined S monogram */}
-          <button
-            type="button"
-            onClick={() => scrollTo("home")}
-            aria-label="Saddha Mangala Sooriyabandara Home"
-            className="group flex h-8 w-8 items-center justify-center border border-white/85 transition-all duration-300 hover:border-[#2E9BFF] hover:shadow-[0_0_16px_rgba(46,155,255,0.45)] focus-visible:outline-2 focus-visible:outline-[#2E9BFF]"
-          >
-            <span className="font-[family-name:var(--font-montserrat)] text-sm font-medium text-white transition-colors group-hover:text-[#5CB3FF]">
-              S
-            </span>
-          </button>
-
-          {/* Center: Desktop nav links */}
+    
           <nav aria-label="Primary Navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.target;

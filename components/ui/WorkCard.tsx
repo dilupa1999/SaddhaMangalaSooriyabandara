@@ -3,7 +3,7 @@
 import { useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ExternalLink, Sparkles } from "lucide-react";
 import { type TeledramaWork } from "@/data/works";
 import { NOIR_BLUR_DATA_URL } from "@/lib/blur";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -98,11 +98,23 @@ export function WorkCard({ work }: WorkCardProps) {
           </p>
         </div>
 
-        {work.director && (
-          <p className="mt-3 border-t border-white/[0.06] pt-2.5 text-[11px] font-light text-[#4A6580]">
-            {work.director}
-          </p>
-        )}
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">
+          <span className="text-[11px] font-light text-[#4A6580]">
+            {work.director ?? work.channel}
+          </span>
+          <a
+            href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+              `${work.title} ${work.channel} teledrama`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch ${work.title} on YouTube`}
+            className="inline-flex items-center gap-1.5 font-[family-name:var(--font-montserrat)] text-[9px] font-medium tracking-[0.2em] text-[#2E9BFF] uppercase transition-colors hover:text-[#5CB3FF]"
+          >
+            <span>YOUTUBE</span>
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </motion.article>
   );

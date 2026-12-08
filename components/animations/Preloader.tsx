@@ -39,9 +39,9 @@ export function Preloader() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center gap-6"
           >
-            <div className="flex h-16 w-16 items-center justify-center border-2 border-white/90 shadow-[0_0_28px_rgba(46,155,255,0.24)]">
-              <span className="font-[family-name:var(--font-montserrat)] text-3xl font-medium tracking-normal text-white">
-                S
+            <div className="text-center">
+              <span className="block font-[family-name:var(--font-montserrat)] text-lg font-light tracking-[0.34em] text-white uppercase sm:text-2xl">
+                MANGALA SURIYABANDARA
               </span>
             </div>
 

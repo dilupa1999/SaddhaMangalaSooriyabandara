@@ -32,13 +32,12 @@ export function Footer() {
     <footer className="border-t border-white/[0.06] bg-[#050B14] py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-10 lg:px-14">
         <div className="flex items-center gap-4">
-          <div className="flex h-7 w-7 items-center justify-center border border-white/75">
-            <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium text-white">
-              S
-            </span>
-          </div>
+        
           <p className="text-xs font-light text-[#4A6580]">
-            Fan/portfolio site. Content compiled from public sources.
+            {" "}
+            <span className="text-[#8FA3B8]">
+              Designed &amp; Developed by Silicon Radon Networks (Pvt) Ltd
+            </span>
           </p>
         </div>
 
